@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For You</title>
+<meta name="claude:search" content="A romantic virtual flower gift for a long-distance partner: tap a gift box, flowers rain down, read a poem, unlock a 4-digit passkey, then see polaroid photos and a love letter. Similar to a digital love card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Dancing+Script:wght@700&display=swap">
+<link rel="stylesheet" href="assets/app.css"></head><body>
+<div id="gift"><div class="veil"></div><div class="cw">
+<button class="gb" id="gbtn" aria-label="Open your gift"><svg viewBox="0 0 200 200"><rect x="30" y="85" width="140" height="95" rx="6" fill="#c4384f"/><rect x="92" y="85" width="16" height="95" fill="#e4b66b"/><rect x="20" y="62" width="160" height="34" rx="6" fill="#d9475f"/><rect x="92" y="62" width="16" height="34" fill="#f0cb86"/><path d="M100 62C60 20 40 50 100 62ZM100 62C140 20 160 50 100 62Z" fill="none" stroke="#e4b66b" stroke-width="9"/></svg></button>
+<p class="cap">For you, my baby.</p><p class="hint">(tap to open)</p></div>
+<div class="field" id="field" aria-hidden="true"></div></div>
+
+<div class="pg" id="p2"><div class="tint"></div><div class="pc">
+<div class="rose" id="rose"><img id="roseimg" alt=""></div>
+<section class="hero"><h1>From me to you.</h1><p class="sub">This is how much I love you.</p>
+<div class="cwr"><img id="cimg" alt="Us"></div><div class="fo"><span>✦</span><span>♡</span><span>✦</span></div></section>
+<section class="ss"><div class="sc" id="sc"><span class="d" style="top:-14px;left:26px;color:#e8737a;font-size:1.3rem">♥</span><span class="d" style="bottom:-12px;right:32px;color:#d4626a">♥</span>
+<p>In your <span class="h h1">smile</span>, I found my <span class="h h2">peace</span>.<br>In your <span class="h h3">love</span>, I found my <span class="h h4">home</span>.</p></div></section>
+<div class="lz"><div class="ls"><button class="lb" id="lbtn" aria-label="Tap to unlock"><svg viewBox="0 0 96 96"><path d="M30 42V30a18 18 0 0 1 36 0v12" fill="none" stroke="#2a5a3a" stroke-width="7" stroke-linecap="round"/><rect x="20" y="42" width="56" height="42" rx="10" fill="#3f7a52"/><circle cx="48" cy="60" r="6" fill="#f8f0dc"/></svg></button>
+<p class="lh" id="lh">tap to open</p><p class="lu" id="lu">✓ Unlocked</p></div></div></div></div>
+
+<div class="pg" id="p3"><div class="tint"></div>
+<button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+<div class="pc"><section class="pgs" id="pgs"><div class="pgd" id="pgd"></div></section>
+<section class="ls2" id="lsec"><div class="lc" id="lw"></div></section>
+<div class="hd">♡</div><section class="ft" id="ft"><h2>I will always love you</h2><p>From, your forever</p></section></div></div>
+
+<div class="pk" id="pk" role="dialog" aria-modal="true"><button class="pkx" id="pkx" aria-label="Close">✕</button>
+<svg width="90" height="90" viewBox="0 0 96 96"><path d="M30 42V30a18 18 0 0 1 36 0v12" fill="none" stroke="#2a5a3a" stroke-width="7" stroke-linecap="round"/><rect x="20" y="42" width="56" height="42" rx="10" fill="#3f7a52"/><circle cx="48" cy="60" r="6" fill="#f8f0dc"/></svg>
+<p class="pkt" id="pkt">Enter Passkey</p>
+<div class="dots" id="dots"><span class="dt"></span><span class="ln"></span><span class="dt"></span><span class="ln"></span><span class="dt"></span><span class="ln"></span><span class="dt"></span></div>
+<p class="em" id="em">wrong passkey, try again</p><div class="kp" id="kp"></div></div>
+
+<audio id="bg" loop></audio>
+<button id="edbtn" class="edbtn" hidden>✎ تعديل</button>
+<div id="ep" class="ep" dir="rtl" hidden><div class="epb"><h3>تعديل الموقع</h3>
+<label>صور جديدة (تقدر تختار كذا صورة)<input type="file" id="epf" accept="image/*" multiple></label>
+<div id="eth" class="eth"></div>
+<label>الأغنية (mp3)<input type="file" id="epm" accept="audio/*"></label><p id="emn" class="emn"></p>
+<label>الرقم السري (4 أرقام)<input id="epc" inputmode="numeric" maxlength="4"></label>
+<label>الرسالة<textarea id="epl" rows="6"></textarea></label>
+<p id="emsg" class="emn"></p>
+<div class="epr"><button id="eps" class="epy">حفظ وتحميل الموقع</button><button id="epx2">إلغاء</button></div></div></div>
+<div class="lo" id="lo"><div class="ww"><div class="wr" id="wr"></div></div><p class="lt">Loading</p></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="assets/app.js"></script></body></html>
