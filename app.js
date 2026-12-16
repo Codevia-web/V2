@@ -1,10 +1,8 @@
 (function(){"use strict";
 // ===== Edit these =====
-var SB_URL="https://yrwmutsqragrziefbgqo.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlyd211dHNxcmFncnppZWZiZ3FvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTQ4OTAsImV4cCI6MjExMzAzMDg5MH0.b9qWyzZbHuaD9gdRm9CxiMb9xByQrxQx_FrHCstb_NQ",LOADING_MS=3000;
-var Q=new URLSearchParams(location.search),SLUG=(Q.get("s")||"").toLowerCase(),EDIT=Q.has("edit");
-var sb=window.supabase.createClient(SB_URL,SB_KEY);
-var PHOTOS=[],RAWPH=[],MUSIC="",RAWLETTER="",LETTER="Your letter will appear here. Tap Edit to write it.";
-function pub(p){return SB_URL+"/storage/v1/object/public/gift-media/"+p}
+var CFG={};try{CFG=JSON.parse(document.getElementById("cfg").textContent)}catch(e){}var ORIG="<!doctype html>"+document.documentElement.outerHTML;var PASSCODE=CFG.passcode||"1234",LOADING_MS=3000;
+var PHOTOS=(CFG.photos||[]).slice();
+var LETTER=CFG.letter||"To My Dearest, I am writing this little note just because you have been on my mind all day long, which is nothing new since you pretty much live there anyway. Every single time I think about your smile, my heart does a tiny happy dance. I find myself smiling at my phone like a complete fool whenever your name pops up, and honestly, it is my absolute favorite part of the day. You have this wonderful way of making the whole world feel brighter and sweeter just by being you. Thank you for all the warm hugs, the soft giggles we share, and the beautiful comfort of knowing you are mine. Being your boyfriend is the happiest thing that has ever happened to me, and I count myself incredibly lucky to hold your hand and walk through life beside you. Please never forget how deeply you are loved and cherished. You are my favorite person, my safest space, and my absolute dream come true. I love you more than all the stars in the night sky, and I cannot wait until the next time I get to hold you close. Forever and always yours, Your Love";
 // ======================
 var $=function(i){return document.getElementById(i)};
 function fsvg(c,n){var p="",i;for(i=0;i<n;i++)p+='<ellipse cx="50" cy="20" rx="13" ry="21" transform="rotate('+i*360/n+' 50 50)"/>';
@@ -14,9 +12,8 @@ var CY=[0,1,2,0,1,2,2,0,0,1];
 $("roseimg").src=fsvg("#b0243c",9);$("cimg").src=fsvg("#e8738a",8);
 var g=$("gift"),field=$("field"),fid=0,p2=$("p2"),p3=$("p3"),saved=0;
 function obs(el,t,cb){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();cb()}},{threshold:t});o.observe(el)}
-sb.rpc("get_site",{p_slug:SLUG}).then(function(r){var d=r.data;if(!d){document.body.innerHTML='<p style="padding:40px;font:1.4rem Georgia,serif;text-align:center;color:#800000">This gift link is not valid.</p>';return}
- RAWPH=d.photos||[];PHOTOS=RAWPH.map(pub);MUSIC=d.music||"";RAWLETTER=d.letter||"";if(RAWLETTER)LETTER=RAWLETTER;if(MUSIC)$("bg").src=pub(MUSIC)});
-$("gbtn").onclick=function(){if(MUSIC)$("bg").play().catch(function(){});
+if(CFG.music)$("bg").src=CFG.music;
+$("gbtn").onclick=function(){if(CFG.music)$("bg").play().catch(function(){});
  if(g.classList.contains("bloom"))return;g.classList.add("bloom");
  var w=innerWidth,h=innerHeight,m=Math.min(w,h)<640,want=m?200:380,cap=m?260:520,rw=m?2200:2800,sm=m?210:240,sr=m?90:130;
  var sp=Math.max(18,Math.min(72,Math.sqrt(w*h/want))),base=m?88:128,sv=m?46:68,cells=[],x,y;
@@ -51,8 +48,8 @@ function closePk(){pk.classList.remove("shown","success")}
 $("lbtn").onclick=openPk;$("pkx").onclick=closePk;
 function press(k){if(busy)return;if(k==="del"){ent=ent.slice(0,-1);rd();return}if(ent.length>=4)return;ent+=k;rd();
  if(ent.length<4)return;busy=true;
- sb.rpc("check_lock",{p_slug:SLUG,p_code:ent}).then(function(r){if(r.data===true){pk.classList.add("success");$("pkt").textContent="Unlocked";setTimeout(function(){closePk();load()},700)}
- else{dots.classList.add("shake","err");$("em").classList.add("show");setTimeout(function(){dots.classList.remove("shake","err");$("em").classList.remove("show");ent="";rd();busy=false},700)}})}
+ if(ent===PASSCODE){pk.classList.add("success");$("pkt").textContent="Unlocked";setTimeout(function(){closePk();load()},700)}
+ else{dots.classList.add("shake","err");$("em").classList.add("show");setTimeout(function(){dots.classList.remove("shake","err");$("em").classList.remove("show");ent="";rd();busy=false},700)}}
 document.addEventListener("keydown",function(e){if(!pk.classList.contains("shown"))return;if(e.key>="0"&&e.key<="9")press(e.key);if(e.key==="Backspace")press("del");if(e.key==="Escape")closePk()});
 // loading
 var wrh="";for(var i=0;i<8;i++)wrh+='<div class="wi" style="--i:'+i+'"><img alt="" src="'+FL[i%3]+'"></div>';$("wr").innerHTML=wrh;
@@ -73,26 +70,23 @@ function reveal(){
  obs($("ft"),.3,function(){$("ft").querySelectorAll("h2,p").forEach(function(e){e.classList.add("in")})})}
 
 (function(){
- if(!EDIT)return;
- var ep=$("ep"),eb=$("edbtn"),code="",ph=[],music="";eb.hidden=false;
- function th(){var h=$("eth");h.innerHTML="";ph.forEach(function(p,i){var d=document.createElement("div"),im=document.createElement("img"),b=document.createElement("button");im.src=pub(p);im.alt="";b.textContent="×";b.type="button";b.onclick=function(){ph.splice(i,1);th()};d.appendChild(im);d.appendChild(b);h.appendChild(d)});
+ if(location.search.indexOf("edit")<0)return;
+ var ph=(CFG.photos||[]).slice(),music=CFG.music||"",eb=$("edbtn"),ep=$("ep");eb.hidden=false;
+ function th(){var h=$("eth");h.innerHTML="";ph.forEach(function(src,i){var d=document.createElement("div"),im=document.createElement("img"),b=document.createElement("button");im.src=src;im.alt="";b.textContent="×";b.type="button";b.onclick=function(){ph.splice(i,1);th()};d.appendChild(im);d.appendChild(b);h.appendChild(d)});
   $("emn").textContent=music?"فيه أغنية محفوظة. اختار ملف جديد لو عايز تغيّرها.":"مفيش أغنية لسه."}
- function blob(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){ok(b||f)},"image/jpeg",.82)};im.onerror=function(){ok(f)};im.src=r.result};r.readAsDataURL(f)})}
- async function up(file){var r=await fetch(SB_URL+"/functions/v1/upload-url",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify({slug:SLUG,edit_code:code,filename:file.name||"x.jpg"})});
-  var j=await r.json();if(!r.ok)throw new Error(j.error||"upload");var u=await sb.storage.from("gift-media").uploadToSignedUrl(j.path,j.token,file);if(u.error)throw u.error;return j.path}
- eb.onclick=async function(){
-  if(!code){var c=prompt("اكتب كود التعديل بتاعك");if(!c)return;c=c.trim();var r=await sb.rpc("check_edit",{p_slug:SLUG,p_edit_code:c});if(r.data!==true){alert("الكود غلط");return}code=c;ph=RAWPH.slice();music=MUSIC}
-  $("epc").value="";$("epc").placeholder="سيبه فاضي لو مش هتغيّره";$("epl").value=RAWLETTER;$("emsg").textContent="";th();ep.hidden=false};
+ function rd(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=no;r.readAsDataURL(f)})}
+ function shrink(f){return rd(f).then(function(u){return new Promise(function(ok){var im=new Image();im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.82))};im.onerror=function(){ok(u)};im.src=u})})}
+ eb.onclick=function(){$("epc").value=PASSCODE;$("epl").value=LETTER;$("emsg").textContent="";th();ep.hidden=false};
  $("epx2").onclick=function(){ep.hidden=true};
  $("eps").onclick=async function(){var b=$("eps"),m=$("emsg"),pc=$("epc").value.trim();
-  if(pc&&!/^\d{4}$/.test(pc)){m.textContent="الرقم السري لازم 4 أرقام.";return}
-  b.disabled=true;
-  try{var fs=$("epf").files,i;for(i=0;i<fs.length;i++){m.textContent="رفع صورة "+(i+1)+" من "+fs.length+"...";ph.push(await up(await blob(fs[i])))}
-   var mf=$("epm").files[0];if(mf){if(mf.size>15e6){m.textContent="الأغنية كبيرة (أكتر من 15MB).";b.disabled=false;return}m.textContent="رفع الأغنية...";music=await up(mf)}
-   m.textContent="جاري الحفظ...";
-   var r=await sb.rpc("save_site",{p_slug:SLUG,p_edit_code:code,p_letter:$("epl").value.trim(),p_lock:pc,p_photos:ph,p_music:music});
-   if(r.error||r.data!==true)throw new Error(r.error?r.error.message:"الكود غلط");
-   m.textContent="تم الحفظ! جاري التحديث...";setTimeout(function(){location.href=location.pathname+"?s="+SLUG},800)
+  if(!/^\d{4}$/.test(pc)){m.textContent="الرقم السري لازم 4 أرقام.";return}
+  b.disabled=true;m.textContent="جاري تجهيز الصور...";
+  try{var fs=$("epf").files,i;for(i=0;i<fs.length;i++)ph.push(await shrink(fs[i]));
+   var mf=$("epm").files[0];if(mf){if(mf.size>15e6){m.textContent="الأغنية كبيرة (أكتر من 15MB). اختار ملف أصغر.";b.disabled=false;return}music=await rd(mf)}
+   var cfg={photos:ph,music:music,passcode:pc,letter:$("epl").value.trim()},st=ORIG.indexOf('id="cfg">')+9,en=ORIG.indexOf("</"+"script>",st);
+   var html=ORIG.slice(0,st)+JSON.stringify(cfg).replace(/</g,"\\u003c")+ORIG.slice(en);
+   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="index.html";document.body.appendChild(a);a.click();a.remove();
+   m.textContent="تم! اتنزّل ملف index.html الجديد. ارفعه على الاستضافة بدل القديم.";b.disabled=false;$("epf").value="";$("epm").value="";th();
   }catch(e){m.textContent="حصل خطأ: "+(e.message||e);b.disabled=false}}
 })();
 })();
