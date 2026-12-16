@@ -1,6 +1,6 @@
 (function(){"use strict";
 // ===== Edit these =====
-var SB_URL="https://wqkavnazzzwoszyajvnd.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indxa2F2bmF6enp3b3N6eWFqdm5kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNDUxMDksImV4cCI6MjExMjkyMTEwOX0.MeHn0N_XUzI3XYsefbUrmKQzmpWKlouvN1jFZK6PhIE",LOADING_MS=3000;
+var SB_URL="https://yrwmutsqragrziefbgqo.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlyd211dHNxcmFncnppZWZiZ3FvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTQ4OTAsImV4cCI6MjExMzAzMDg5MH0.b9qWyzZbHuaD9gdRm9CxiMb9xByQrxQx_FrHCstb_NQ",LOADING_MS=3000;
 var Q=new URLSearchParams(location.search),SLUG=(Q.get("s")||"").toLowerCase(),EDIT=Q.has("edit");
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var PHOTOS=[],RAWPH=[],MUSIC="",RAWLETTER="",LETTER="Your letter will appear here. Tap Edit to write it.";
