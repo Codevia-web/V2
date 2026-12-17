@@ -111,6 +111,16 @@ img{-webkit-user-drag:none;user-select:none}button{font-family:inherit}
 .eth{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.eth div{position:relative;width:64px;height:64px}.eth img{width:100%;height:100%;object-fit:cover;border-radius:8px}
 .eth button{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#b02828;color:#fff;cursor:pointer}
 .emn{font-size:.9rem;color:#6b4a2a;margin:6px 0 0}.epr{display:flex;gap:10px;margin-top:16px}.epr button{flex:1;padding:10px;border-radius:10px;border:1px solid #c9b79c;background:#fff;font:inherit;cursor:pointer}.epr .epy{background:#800000;color:#fff;border-color:#800000}
+.mp{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(150%);z-index:500;display:flex;align-items:center;gap:10px;width:min(300px,calc(100vw - 24px));padding:8px 12px 8px 8px;border-radius:999px;background:#2a0f1cd9;color:#fff4ee;box-shadow:0 8px 24px #0006;backdrop-filter:blur(10px);transition:transform .5s;font:600 .9rem Georgia,serif}
+.mp.show{transform:translateX(-50%)}
+.mpd{width:44px;height:44px;flex:none;border-radius:50%;background:radial-gradient(circle,#e4b66b,#7a2442) center/cover;border:2px solid #111;position:relative;animation:spin 6s linear infinite;animation-play-state:paused}
+.mp.playing .mpd{animation-play-state:running}
+.mpd i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#2a0f1c;border:2px solid #ffffff66}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mpi{flex:1;min-width:0}.mpt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpbar{height:3px;background:#ffffff33;border-radius:2px;margin-top:6px;overflow:hidden}.mpf{height:100%;width:0;background:#e4b66b}
+.mpb{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#fff4ee;cursor:pointer;display:grid;place-items:center}.mpb svg{width:18px;height:18px;fill:#2a0f1c}
+.mpb .ps{display:none}.mp.playing .mpb .pl{display:none}.mp.playing .mpb .ps{display:block}
 </style></head><body>
 <div id="gift"><div class="veil"></div><div class="cw">
 <button class="gb" id="gbtn" aria-label="Open your gift"><svg viewBox="0 0 200 200"><rect x="30" y="85" width="140" height="95" rx="6" fill="#c4384f"/><rect x="92" y="85" width="16" height="95" fill="#e4b66b"/><rect x="20" y="62" width="160" height="34" rx="6" fill="#d9475f"/><rect x="92" y="62" width="16" height="34" fill="#f0cb86"/><path d="M100 62C60 20 40 50 100 62ZM100 62C140 20 160 50 100 62Z" fill="none" stroke="#e4b66b" stroke-width="9"/></svg></button>
@@ -138,12 +148,15 @@ img{-webkit-user-drag:none;user-select:none}button{font-family:inherit}
 <div class="dots" id="dots"><span class="dt"></span><span class="ln"></span><span class="dt"></span><span class="ln"></span><span class="dt"></span><span class="ln"></span><span class="dt"></span></div>
 <p class="em" id="em">wrong passkey, try again</p><div class="kp" id="kp"></div></div>
 
+<div class="mp" id="mp"><div class="mpd" id="mpd"><i></i></div><div class="mpi"><span id="mpt" class="mpt"></span><div class="mpbar"><div id="mpf" class="mpf"></div></div></div><button id="mpb" class="mpb" aria-label="Play or pause"><svg class="pl" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="ps" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button></div>
 <audio id="bg" loop></audio>
 <button id="edbtn" class="edbtn" hidden>✎ تعديل</button>
 <div id="ep" class="ep" dir="rtl" hidden><div class="epb"><h3>تعديل الموقع</h3>
 <label>صور جديدة (تقدر تختار كذا صورة)<input type="file" id="epf" accept="image/*" multiple></label>
 <div id="eth" class="eth"></div>
-<label>الأغنية (mp3)<input type="file" id="epm" accept="audio/*"></label><p id="emn" class="emn"></p>
+<label>الأغنية (mp3، حتى 8MB)<input type="file" id="epm" accept="audio/*"></label><p id="emn" class="emn"></p>
+<label>اسم الأغنية<input id="ept" maxlength="60"></label>
+<label>صورة القرص (اختياري)<input type="file" id="epi" accept="image/*"></label>
 <label>الرقم السري (4 أرقام)<input id="epc" inputmode="numeric" maxlength="4"></label>
 <label>الرسالة<textarea id="epl" rows="6"></textarea></label>
 <p id="emsg" class="emn"></p>
@@ -157,7 +170,7 @@ img{-webkit-user-drag:none;user-select:none}button{font-family:inherit}
 var SB_URL="https://yrwmutsqragrziefbgqo.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlyd211dHNxcmFncnppZWZiZ3FvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTQ4OTAsImV4cCI6MjExMzAzMDg5MH0.b9qWyzZbHuaD9gdRm9CxiMb9xByQrxQx_FrHCstb_NQ",LOADING_MS=3000;
 var Q=new URLSearchParams(location.search),SLUG=(Q.get("s")||"").toLowerCase(),EDIT=true;
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
-var PHOTOS=[],RAWPH=[],MUSIC="",RAWLETTER="",LETTER="Your letter will appear here. Tap Edit to write it.";
+var PHOTOS=[],RAWPH=[],MUSIC="",RAWLETTER="",RAWTITLE="",RAWCOVER="",LETTER="Your letter will appear here. Tap Edit to write it.";
 function pub(p){return SB_URL+"/storage/v1/object/public/gift-media/"+p}
 // ======================
 var $=function(i){return document.getElementById(i)};
@@ -169,8 +182,8 @@ $("roseimg").src=fsvg("#b0243c",9);$("cimg").src=fsvg("#e8738a",8);
 var g=$("gift"),field=$("field"),fid=0,p2=$("p2"),p3=$("p3"),saved=0;
 function obs(el,t,cb){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();cb()}},{threshold:t});o.observe(el)}
 sb.rpc("get_site",{p_slug:SLUG}).then(function(r){var d=r.data;if(!d){document.body.innerHTML='<p style="padding:40px;font:1.4rem Georgia,serif;text-align:center;color:#800000">This gift link is not valid.</p>';return}
- RAWPH=d.photos||[];PHOTOS=RAWPH.map(pub);MUSIC=d.music||"";RAWLETTER=d.letter||"";if(RAWLETTER)LETTER=RAWLETTER;if(MUSIC)$("bg").src=pub(MUSIC)});
-$("gbtn").onclick=function(){if(MUSIC)$("bg").play().catch(function(){});
+ RAWPH=d.photos||[];PHOTOS=RAWPH.map(pub);MUSIC=d.music||"";RAWLETTER=d.letter||"";if(RAWLETTER)LETTER=RAWLETTER;if(MUSIC)$("bg").src=pub(MUSIC);RAWTITLE=d.title||"";RAWCOVER=d.cover||"";setupMp()});
+$("gbtn").onclick=function(){if(MUSIC){$("bg").play().catch(function(){});$("mp").classList.add("show")}
  if(g.classList.contains("bloom"))return;g.classList.add("bloom");
  var w=innerWidth,h=innerHeight,m=Math.min(w,h)<640,want=m?200:380,cap=m?260:520,rw=m?2200:2800,sm=m?210:240,sr=m?90:130;
  var sp=Math.max(18,Math.min(72,Math.sqrt(w*h/want))),base=m?88:128,sv=m?46:68,cells=[],x,y;
@@ -226,25 +239,31 @@ function reveal(){
  obs($("lsec"),.15,function(){var w=document.querySelectorAll(".wd"),i=0;(function nx(){if(i>=w.length)return;w[i++].classList.add("in");setTimeout(nx,90)})()});
  obs($("ft"),.3,function(){$("ft").querySelectorAll("h2,p").forEach(function(e){e.classList.add("in")})})}
 
+function setupMp(){if(!MUSIC)return;$("mpt").textContent=RAWTITLE||"Our song";if(RAWCOVER)$("mpd").style.backgroundImage='url("'+pub(RAWCOVER)+'")'}
+(function(){var au=$("bg"),mp=$("mp");
+ $("mpb").onclick=function(){if(au.paused)au.play().catch(function(){});else au.pause()};
+ au.addEventListener("play",function(){mp.classList.add("playing")});au.addEventListener("pause",function(){mp.classList.remove("playing")});
+ au.addEventListener("timeupdate",function(){if(au.duration)$("mpf").style.width=au.currentTime/au.duration*100+"%"})})();
 (function(){
  if(!EDIT)return;
- var ep=$("ep"),eb=$("edbtn"),code="",ph=[],music="";eb.hidden=false;
+ var ep=$("ep"),eb=$("edbtn"),code="",ph=[],music="",title="",cover="";eb.hidden=false;
  function th(){var h=$("eth");h.innerHTML="";ph.forEach(function(p,i){var d=document.createElement("div"),im=document.createElement("img"),b=document.createElement("button");im.src=pub(p);im.alt="";b.textContent="×";b.type="button";b.onclick=function(){ph.splice(i,1);th()};d.appendChild(im);d.appendChild(b);h.appendChild(d)});
   $("emn").textContent=music?"فيه أغنية محفوظة. اختار ملف جديد لو عايز تغيّرها.":"مفيش أغنية لسه."}
- function blob(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){ok(b||f)},"image/jpeg",.82)};im.onerror=function(){ok(f)};im.src=r.result};r.readAsDataURL(f)})}
+ function blob(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){ok(b||f)},"image/jpeg",.82)};im.onerror=function(){ok(f)};im.src=r.result};r.readAsDataURL(f)})}
+ function sq(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=500;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,500,500);c.toBlob(function(b){ok(b||f)},"image/jpeg",.85)};im.onerror=function(){ok(f)};im.src=r.result};r.readAsDataURL(f)})}
  async function up(file){var r=await fetch(SB_URL+"/functions/v1/upload-url",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify({slug:SLUG,edit_code:code,filename:file.name||"x.jpg"})});
   var j=await r.json();if(!r.ok)throw new Error(j.error||"upload");var u=await sb.storage.from("gift-media").uploadToSignedUrl(j.path,j.token,file);if(u.error)throw u.error;return j.path}
  eb.onclick=async function(){
-  if(!code){var c=prompt("اكتب كود التعديل بتاعك");if(!c)return;c=c.trim();var r=await sb.rpc("check_edit",{p_slug:SLUG,p_edit_code:c});if(r.data!==true){alert("الكود غلط");return}code=c;ph=RAWPH.slice();music=MUSIC}
-  $("epc").value="";$("epc").placeholder="سيبه فاضي لو مش هتغيّره";$("epl").value=RAWLETTER;$("emsg").textContent="";th();ep.hidden=false};
+  if(!code){var c=prompt("اكتب كود التعديل بتاعك");if(!c)return;c=c.trim();var r=await sb.rpc("check_edit",{p_slug:SLUG,p_edit_code:c});if(r.data!==true){alert("الكود غلط");return}code=c;ph=RAWPH.slice();music=MUSIC;title=RAWTITLE;cover=RAWCOVER}
+  $("ept").value=title;$("epc").value="";$("epc").placeholder="سيبه فاضي لو مش هتغيّره";$("epl").value=RAWLETTER;$("emsg").textContent="";th();ep.hidden=false};
  $("epx2").onclick=function(){ep.hidden=true};
  $("eps").onclick=async function(){var b=$("eps"),m=$("emsg"),pc=$("epc").value.trim();
   if(pc&&!/^\d{4}$/.test(pc)){m.textContent="الرقم السري لازم 4 أرقام.";return}
   b.disabled=true;
   try{var fs=$("epf").files,i;for(i=0;i<fs.length;i++){m.textContent="رفع صورة "+(i+1)+" من "+fs.length+"...";ph.push(await up(await blob(fs[i])))}
-   var mf=$("epm").files[0];if(mf){if(mf.size>15e6){m.textContent="الأغنية كبيرة (أكتر من 15MB).";b.disabled=false;return}m.textContent="رفع الأغنية...";music=await up(mf)}
-   m.textContent="جاري الحفظ...";
-   var r=await sb.rpc("save_site",{p_slug:SLUG,p_edit_code:code,p_letter:$("epl").value.trim(),p_lock:pc,p_photos:ph,p_music:music});
+   var mf=$("epm").files[0];if(mf){if(mf.size>8e6){m.textContent="الأغنية كبيرة (أكتر من 8MB). اختار ملف أصغر.";b.disabled=false;return}m.textContent="رفع الأغنية...";music=await up(mf)}
+   var cf=$("epi").files[0];if(cf){m.textContent="رفع صورة القرص...";cover=await up(await sq(cf))}title=$("ept").value.trim();m.textContent="جاري الحفظ...";
+   var r=await sb.rpc("save_site",{p_slug:SLUG,p_edit_code:code,p_letter:$("epl").value.trim(),p_lock:pc,p_photos:ph,p_music:music,p_title:title,p_cover:cover});
    if(r.error||r.data!==true)throw new Error(r.error?r.error.message:"الكود غلط");
    m.textContent="تم الحفظ! جاري التحديث...";setTimeout(function(){location.href=location.pathname+"?s="+SLUG},800)
   }catch(e){m.textContent="حصل خطأ: "+(e.message||e);b.disabled=false}}
