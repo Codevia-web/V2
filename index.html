@@ -3,6 +3,15 @@
 <meta name="theme-color" content="#f8f0dc">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>For You</title>
+<meta name="description" content="A little gift, made with love.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A gift for you 🌹">
+<meta property="og:description" content="Open it. I made this for you.">
+<meta property="og:image" content="https://codevia-web.github.io/V2/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A romantic virtual flower gift for a long-distance partner: tap a gift box, flowers rain down, read a poem, unlock a 4-digit passkey, then see polaroid photos and a love letter. Similar to a digital love card.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Dancing+Script:wght@700&display=swap">
 <style>
@@ -138,6 +147,11 @@ button{touch-action:manipulation}body{overflow-x:hidden}
  .back{padding:10px 16px 10px 12px}
 }
 @media(max-height:660px){.pk{gap:.6rem;padding:1rem}.kp{width:min(230px,62vw)}.pkt{font-size:1.5rem}}
+.lb svg{width:min(96px,24vw);filter:drop-shadow(0 8px 18px #a0603040)}.lh{color:#9a6a4a}
+.pc2{background:linear-gradient(#fffafa,#f6e4e7);padding:13px 13px 46px;box-shadow:0 14px 30px #5a28283a,0 2px 4px #5a28281a;border-radius:2px}
+.pc2:hover{transform:rotate(var(--rot)) scale(1.03)}.pc2 img{border-radius:1px}
+.pgd{column-gap:26px}.pc2{margin-bottom:34px}
+.rose img{filter:drop-shadow(8px 10px 14px #320a0573)}
 </style></head><body>
 <div id="gift"><div class="veil"></div><div class="cw">
 <button class="gb" id="gbtn" aria-label="Open your gift"><svg viewBox="0 0 200 200"><rect x="30" y="85" width="140" height="95" rx="6" fill="#c4384f"/><rect x="92" y="85" width="16" height="95" fill="#e4b66b"/><rect x="20" y="62" width="160" height="34" rx="6" fill="#d9475f"/><rect x="92" y="62" width="16" height="34" fill="#f0cb86"/><path d="M100 62C60 20 40 50 100 62ZM100 62C140 20 160 50 100 62Z" fill="none" stroke="#e4b66b" stroke-width="9"/></svg></button>
@@ -174,7 +188,7 @@ button{touch-action:manipulation}body{overflow-x:hidden}
 <label>الأغنية (mp3، حتى 8MB)<input type="file" id="epm" accept="audio/*"></label><p id="emn" class="emn"></p>
 <label>اسم الأغنية<input id="ept" maxlength="60"></label>
 <label>صورة القرص (اختياري)<input type="file" id="epi" accept="image/*"></label>
-<label>صورة الكرتون اللي على الشمال (اختياري)<input type="file" id="epk" accept="image/*"></label>
+<label>صورة الكرتون اللي في النص (اختياري)<input type="file" id="epk" accept="image/*"></label>
 <label class="chk"><input type="checkbox" id="epkr"> رجّع الدبدوب الافتراضي</label>
 <label>الرقم السري (4 أرقام)<input id="epc" inputmode="numeric" maxlength="4"></label>
 <label>الرسالة<textarea id="epl" rows="6"></textarea></label>
@@ -201,18 +215,33 @@ function rose(d,m,l,leaf){var p="",i,g='<defs><radialGradient id="o" cx="50%" cy
  for(i=0;i<4;i++)p+='<path d="M50 50C40 47 39 35 50 32C61 35 60 47 50 50Z" fill="url(#o)" stroke="'+d+'" stroke-width=".6" transform="rotate('+(i*90+45)+' 50 50)"/>';
  p+='<circle cx="50" cy="50" r="6" fill="'+d+'"/><path d="M45 50a5 5 0 1 1 5 5" fill="none" stroke="'+l+'" stroke-width="1.3" opacity=".7"/><ellipse cx="42" cy="26" rx="7" ry="3" fill="#fff" opacity=".18" transform="rotate(-30 42 26)"/></g>';
  return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+g+p+'</svg>')}
-var CART="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><ellipse cx="100" cy="213" rx="55" ry="6" fill="#000" opacity=".15"/><ellipse cx="100" cy="165" rx="48" ry="44" fill="#c98f5e"/><ellipse cx="100" cy="172" rx="30" ry="30" fill="#f1d3ae"/><ellipse cx="70" cy="206" rx="20" ry="10" fill="#b57a4b"/><ellipse cx="130" cy="206" rx="20" ry="10" fill="#b57a4b"/><circle cx="52" cy="48" r="22" fill="#c98f5e"/><circle cx="52" cy="48" r="12" fill="#f4b6b6"/><circle cx="148" cy="48" r="22" fill="#c98f5e"/><circle cx="148" cy="48" r="12" fill="#f4b6b6"/><ellipse cx="100" cy="85" rx="62" ry="55" fill="#d9a06c"/><ellipse cx="100" cy="102" rx="28" ry="21" fill="#f1d3ae"/><circle cx="78" cy="78" r="7" fill="#2b1a14"/><circle cx="122" cy="78" r="7" fill="#2b1a14"/><circle cx="80" cy="75" r="2.5" fill="#fff"/><circle cx="124" cy="75" r="2.5" fill="#fff"/><ellipse cx="62" cy="98" rx="10" ry="6" fill="#ff9aa9" opacity=".7"/><ellipse cx="138" cy="98" rx="10" ry="6" fill="#ff9aa9" opacity=".7"/><ellipse cx="100" cy="94" rx="7" ry="5" fill="#2b1a14"/><path d="M92 104q8 9 16 0" fill="none" stroke="#2b1a14" stroke-width="3" stroke-linecap="round"/><ellipse cx="55" cy="150" rx="16" ry="26" fill="#c98f5e" transform="rotate(20 55 150)"/><ellipse cx="150" cy="140" rx="16" ry="26" fill="#c98f5e" transform="rotate(-30 150 140)"/><path d="M158 118L170 80" stroke="#2f7a3f" stroke-width="5" stroke-linecap="round"/><ellipse cx="164" cy="100" rx="9" ry="4" fill="#3f9a52" transform="rotate(-30 164 100)"/><circle cx="172" cy="72" r="14" fill="#d6384f"/><circle cx="172" cy="72" r="8" fill="#b01f3a"/><circle cx="172" cy="72" r="3" fill="#7a1228"/><path d="M30 40c-8-10 6-20 12-8c6-12 20-2 12 8l-12 14z" fill="#ff5c7a" transform="translate(128 -30)"/></svg>');
-var FL=[rose("#7a0f26","#d6384f","#ff8fa3",true),rose("#a8325e","#ee7aa0","#ffd0df",true),rose("#b4573a","#f2a07a","#ffe3cf",false)];
+function wr(d,b,l){var p="",i,f='fill="url(#g)" stroke="'+d+'" stroke-width="1.1"';
+ for(i=0;i<6;i++)p+='<path d="M50 50C18 46 12 12 50 6C88 12 82 46 50 50Z" '+f+' transform="rotate('+(i*60+8)+' 50 50)"/>';
+ for(i=0;i<5;i++)p+='<path d="M50 50C26 47 22 22 50 17C78 22 74 47 50 50Z" '+f+' transform="rotate('+(i*72+25)+' 50 50)"/>';
+ for(i=0;i<4;i++)p+='<path d="M50 50C36 48 35 32 50 29C65 32 64 48 50 50Z" '+f+' transform="rotate('+(i*90+10)+' 50 50)"/>';
+ p+='<path d="M46 50a4 4 0 1 1 5 4a8 8 0 1 1-9-9a12 12 0 0 1 13 3" fill="none" stroke="'+d+'" stroke-width="1.6" stroke-linecap="round"/>';
+ return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="'+d+'"/><stop offset=".5" stop-color="'+b+'"/><stop offset="1" stop-color="'+l+'"/></radialGradient></defs>'+p+'</svg>')}
+var FL=[wr("#c4623f","#dc8460","#eeb08f"),wr("#cfc9a8","#eeece0","#fbfaf3"),wr("#d9607f","#ec8fa8","#f7bccb")];
+function dried(){var a=wr("#5a0f22","#9c2a3c","#c9743a"),b=wr("#6b1a2c","#b8483a","#d99a5a");
+ return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g stroke="#4a4a2a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M70 0C66 40 62 70 58 100"/><path d="M110 0C108 40 98 70 94 98"/><path d="M40 0C50 20 56 40 62 60"/></g><path d="M66 40c-18-4-26-18-24-26c14 0 24 10 24 26z" fill="#5f6b3a"/><path d="M104 36c16-4 24-18 22-26c-14 0-22 10-22 26z" fill="#6b7440"/><image href="'+a+'" x="10" y="85" width="92" height="92" transform="rotate(8 56 130)"/><image href="'+b+'" x="62" y="80" width="86" height="86" transform="rotate(-10 105 123)"/></svg>')}
+var CART="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffd9c8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd9c8" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="120" r="125" fill="url(#gl)"/><g stroke="#6b4a3a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M232 28a24 24 0 1 0 14 44a19 19 0 1 1-14-44z" fill="#f6d58a"/><path d="M55 195C90 182 210 182 255 195" fill="none"/><path d="M70 197C75 186 78 186 80 197M225 197C228 188 232 188 236 197" fill="none" stroke="#6a9a5a"/><path d="M98 192C98 156 108 134 134 132C160 134 170 156 170 192Z" fill="#d8b98c"/><circle cx="134" cy="112" r="21" fill="#4a3328"/><path d="M152 192C152 162 160 146 182 144C204 146 212 162 212 192Z" fill="#f1a5b3"/><g transform="rotate(-12 180 124)"><circle cx="180" cy="124" r="19" fill="#5a3a2e"/><path d="M162 126C152 152 158 172 162 188L200 188C206 168 202 148 197 128Z" fill="#5a3a2e"/></g></g><g fill="#e1b95f"><path d="M40 50l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM95 25l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM265 110l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g><g fill="#e8737a"><path d="M150 60c-8-10 6-18 10-8c4-10 18-2 10 8l-10 12z"/><path d="M80 90c-5-6 4-11 6-5c3-6 11-1 6 5l-6 7z" opacity=".7"/></g></svg>');
+function px(){var s="",i,j,X,Y,c;
+ for(j=0;j<16;j++)for(i=0;i<18;i++){X=(i+.5-9)/8.6;Y=(7.4-j)/7.6;if(Math.pow(X*X+Y*Y-1,3)-X*X*Y*Y*Y>0)continue;
+  c=(i>=8&&i<=9&&j>=6&&j<=9)||(i>=7&&i<=10&&j>=6&&j<=7)?"#b0505a":(i+j<8&&(i<7))?"#f9cfa4":(X>.35&&(i+j)%2==0)||j>12?"#d9854a":"#f0a468";
+  s+='<rect x="'+i+'" y="'+(j+5)+'" width="1.02" height="1.02" fill="'+c+'"/>'}
+ s+='<g fill="#e8944e"><rect x="6" y="0" width="6" height="1"/><rect x="5" y="1" width="2" height="5"/><rect x="11" y="1" width="2" height="5"/></g>';
+ return '<svg viewBox="0 0 18 21" shape-rendering="crispEdges">'+s+'</svg>'}
+var FLo=0;
 var CY=[0,1,2,0,1,2,2,0,0,1];
-$("roseimg").src=CART;$("cimg").src=rose("#7a0f26","#d6384f","#ff8fa3",true);
+$("roseimg").src=dried();var PXS=px();$("lbtn").innerHTML=PXS;$("pk").querySelector("svg").outerHTML=PXS.replace("<svg",'<svg width="84" height="92"');$("cimg").src=CART;
 var g=$("gift"),field=$("field"),fid=0,p2=$("p2"),p3=$("p3"),saved=0;
 function obs(el,t,cb){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();cb()}},{threshold:t});o.observe(el)}
 sb.rpc("get_site",{p_slug:SLUG}).then(function(r){var d=r.data;if(!d){document.body.innerHTML='<p style="padding:40px;font:1.4rem Georgia,serif;text-align:center;color:#800000">This gift link is not valid.</p>';return}
- RAWPH=d.photos||[];PHOTOS=RAWPH.map(pub);MUSIC=d.music||"";RAWLETTER=d.letter||"";if(RAWLETTER)LETTER=RAWLETTER;if(MUSIC)$("bg").src=pub(MUSIC);RAWTITLE=d.title||"";RAWCOVER=d.cover||"";RAWCARTOON=d.cartoon||"";if(RAWCARTOON)$("roseimg").src=pub(RAWCARTOON);setupMp()});
+ RAWPH=d.photos||[];PHOTOS=RAWPH.map(pub);MUSIC=d.music||"";RAWLETTER=d.letter||"";if(RAWLETTER)LETTER=RAWLETTER;if(MUSIC)$("bg").src=pub(MUSIC);RAWTITLE=d.title||"";RAWCOVER=d.cover||"";RAWCARTOON=d.cartoon||"";if(RAWCARTOON)$("cimg").src=pub(RAWCARTOON);setupMp()});
 $("gbtn").onclick=function(){if(MUSIC){$("bg").play().catch(function(){});$("mp").classList.add("show")}
  if(g.classList.contains("bloom"))return;g.classList.add("bloom");
- var w=innerWidth,h=innerHeight,m=Math.min(w,h)<640,want=m?200:380,cap=m?260:520,rw=m?2200:2800,sm=m?210:240,sr=m?90:130;
- var sp=Math.max(18,Math.min(72,Math.sqrt(w*h/want))),base=m?88:128,sv=m?46:68,cells=[],x,y;
+ var w=innerWidth,h=innerHeight,m=Math.min(w,h)<640,want=m?270:470,cap=m?330:640,rw=m?2200:2800,sm=m?210:240,sr=m?90:130;
+ var sp=Math.max(18,Math.min(72,Math.sqrt(w*h/want))),base=m?104:152,sv=m?46:68,cells=[],x,y;
  for(y=-sp;y<h+sp;y+=sp)for(x=-sp;x<w+sp;x+=sp)cells.push({x:x+(Math.random()-.5)*sp*.85,y:y+(Math.random()-.5)*sp*.85});
  if(cells.length>cap){var st=Math.ceil(cells.length/cap);cells=cells.filter(function(_,i){return i%st==0})}
  var mf=0;
