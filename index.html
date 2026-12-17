@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="theme-color" content="#f8f0dc">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>For You</title>
 <meta name="claude:search" content="A romantic virtual flower gift for a long-distance partner: tap a gift box, flowers rain down, read a poem, unlock a 4-digit passkey, then see polaroid photos and a love letter. Similar to a digital love card.">
@@ -121,6 +122,22 @@ img{-webkit-user-drag:none;user-select:none}button{font-family:inherit}
 .mpbar{height:3px;background:#ffffff33;border-radius:2px;margin-top:6px;overflow:hidden}.mpf{height:100%;width:0;background:#e4b66b}
 .mpb{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#fff4ee;cursor:pointer;display:grid;place-items:center}.mpb svg{width:18px;height:18px;fill:#2a0f1c}
 .mpb .ps{display:none}.mp.playing .mpb .pl{display:none}.mp.playing .mpb .ps{display:block}
+.epb label.chk{font-weight:400;display:flex;gap:8px;align-items:center}.epb label.chk input{width:auto;margin:0}
+button{touch-action:manipulation}body{overflow-x:hidden}
+.epb{max-height:90vh;-webkit-overflow-scrolling:touch}
+@supports(height:100dvh){.epb{max-height:90dvh}}
+@supports(height:100svh){.hero{min-height:100svh}.lz{height:165svh}.ls{height:100svh}}
+@media(max-width:700px){
+ .pg{background-attachment:scroll}
+ .rose{left:-3vw}.rose img{width:36vw}
+ .hero{padding-top:12vh}
+ .sc{font-size:1.45rem}
+ .pgs{padding-top:4rem}
+ .lc{font-size:1.2rem;padding:1.4rem 1.2rem}
+ .edbtn{padding:10px 14px;font-size:1rem}
+ .back{padding:10px 16px 10px 12px}
+}
+@media(max-height:660px){.pk{gap:.6rem;padding:1rem}.kp{width:min(230px,62vw)}.pkt{font-size:1.5rem}}
 </style></head><body>
 <div id="gift"><div class="veil"></div><div class="cw">
 <button class="gb" id="gbtn" aria-label="Open your gift"><svg viewBox="0 0 200 200"><rect x="30" y="85" width="140" height="95" rx="6" fill="#c4384f"/><rect x="92" y="85" width="16" height="95" fill="#e4b66b"/><rect x="20" y="62" width="160" height="34" rx="6" fill="#d9475f"/><rect x="92" y="62" width="16" height="34" fill="#f0cb86"/><path d="M100 62C60 20 40 50 100 62ZM100 62C140 20 160 50 100 62Z" fill="none" stroke="#e4b66b" stroke-width="9"/></svg></button>
@@ -157,6 +174,8 @@ img{-webkit-user-drag:none;user-select:none}button{font-family:inherit}
 <label>الأغنية (mp3، حتى 8MB)<input type="file" id="epm" accept="audio/*"></label><p id="emn" class="emn"></p>
 <label>اسم الأغنية<input id="ept" maxlength="60"></label>
 <label>صورة القرص (اختياري)<input type="file" id="epi" accept="image/*"></label>
+<label>صورة الكرتون اللي على الشمال (اختياري)<input type="file" id="epk" accept="image/*"></label>
+<label class="chk"><input type="checkbox" id="epkr"> رجّع الدبدوب الافتراضي</label>
 <label>الرقم السري (4 أرقام)<input id="epc" inputmode="numeric" maxlength="4"></label>
 <label>الرسالة<textarea id="epl" rows="6"></textarea></label>
 <p id="emsg" class="emn"></p>
@@ -170,19 +189,26 @@ img{-webkit-user-drag:none;user-select:none}button{font-family:inherit}
 var SB_URL="https://yrwmutsqragrziefbgqo.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlyd211dHNxcmFncnppZWZiZ3FvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTQ4OTAsImV4cCI6MjExMzAzMDg5MH0.b9qWyzZbHuaD9gdRm9CxiMb9xByQrxQx_FrHCstb_NQ",LOADING_MS=3000;
 var Q=new URLSearchParams(location.search),SLUG=(Q.get("s")||"").toLowerCase(),EDIT=true;
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
-var PHOTOS=[],RAWPH=[],MUSIC="",RAWLETTER="",RAWTITLE="",RAWCOVER="",LETTER="Your letter will appear here. Tap Edit to write it.";
+var PHOTOS=[],RAWPH=[],MUSIC="",RAWLETTER="",RAWTITLE="",RAWCOVER="",RAWCARTOON="",LETTER="Your letter will appear here. Tap Edit to write it.";
 function pub(p){return SB_URL+"/storage/v1/object/public/gift-media/"+p}
 // ======================
 var $=function(i){return document.getElementById(i)};
-function fsvg(c,n){var p="",i;for(i=0;i<n;i++)p+='<ellipse cx="50" cy="20" rx="13" ry="21" transform="rotate('+i*360/n+' 50 50)"/>';
-return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="'+c+'">'+p+'</g><circle cx="50" cy="50" r="11" fill="#f2c14e"/></svg>')}
-var FL=[fsvg("#f58ba2",5),fsvg("#d6384f",7),fsvg("#f7a8c4",6)];
+function rose(d,m,l,leaf){var p="",i,g='<defs><radialGradient id="o" cx="50%" cy="80%" r="85%"><stop offset="0" stop-color="'+l+'"/><stop offset=".55" stop-color="'+m+'"/><stop offset="1" stop-color="'+d+'"/></radialGradient><filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".35"/></filter></defs>';
+ if(leaf)for(i=0;i<3;i++)p+='<path d="M50 52C22 44 8 62 16 82C40 86 54 70 50 52Z" fill="#2f6b3a" stroke="#1f4a28" stroke-width=".8" transform="rotate('+(i*120+30)+' 50 50)"/><path d="M50 52L18 80" stroke="#3f8a4c" stroke-width=".8" transform="rotate('+(i*120+30)+' 50 50)"/>';
+ p+='<g filter="url(#s)" transform="translate(50 50) scale('+(leaf?.72:.92)+') translate(-50 -50)">';
+ for(i=0;i<6;i++)p+='<path d="M50 50C26 46 20 14 50 8C80 14 74 46 50 50Z" fill="url(#o)" stroke="'+d+'" stroke-width=".8" transform="rotate('+i*60+' 50 50)"/>';
+ for(i=0;i<5;i++)p+='<path d="M50 50C33 46 30 26 50 21C70 26 67 46 50 50Z" fill="url(#o)" stroke="'+d+'" stroke-width=".7" transform="rotate('+(i*72+20)+' 50 50)"/>';
+ for(i=0;i<4;i++)p+='<path d="M50 50C40 47 39 35 50 32C61 35 60 47 50 50Z" fill="url(#o)" stroke="'+d+'" stroke-width=".6" transform="rotate('+(i*90+45)+' 50 50)"/>';
+ p+='<circle cx="50" cy="50" r="6" fill="'+d+'"/><path d="M45 50a5 5 0 1 1 5 5" fill="none" stroke="'+l+'" stroke-width="1.3" opacity=".7"/><ellipse cx="42" cy="26" rx="7" ry="3" fill="#fff" opacity=".18" transform="rotate(-30 42 26)"/></g>';
+ return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+g+p+'</svg>')}
+var CART="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><ellipse cx="100" cy="213" rx="55" ry="6" fill="#000" opacity=".15"/><ellipse cx="100" cy="165" rx="48" ry="44" fill="#c98f5e"/><ellipse cx="100" cy="172" rx="30" ry="30" fill="#f1d3ae"/><ellipse cx="70" cy="206" rx="20" ry="10" fill="#b57a4b"/><ellipse cx="130" cy="206" rx="20" ry="10" fill="#b57a4b"/><circle cx="52" cy="48" r="22" fill="#c98f5e"/><circle cx="52" cy="48" r="12" fill="#f4b6b6"/><circle cx="148" cy="48" r="22" fill="#c98f5e"/><circle cx="148" cy="48" r="12" fill="#f4b6b6"/><ellipse cx="100" cy="85" rx="62" ry="55" fill="#d9a06c"/><ellipse cx="100" cy="102" rx="28" ry="21" fill="#f1d3ae"/><circle cx="78" cy="78" r="7" fill="#2b1a14"/><circle cx="122" cy="78" r="7" fill="#2b1a14"/><circle cx="80" cy="75" r="2.5" fill="#fff"/><circle cx="124" cy="75" r="2.5" fill="#fff"/><ellipse cx="62" cy="98" rx="10" ry="6" fill="#ff9aa9" opacity=".7"/><ellipse cx="138" cy="98" rx="10" ry="6" fill="#ff9aa9" opacity=".7"/><ellipse cx="100" cy="94" rx="7" ry="5" fill="#2b1a14"/><path d="M92 104q8 9 16 0" fill="none" stroke="#2b1a14" stroke-width="3" stroke-linecap="round"/><ellipse cx="55" cy="150" rx="16" ry="26" fill="#c98f5e" transform="rotate(20 55 150)"/><ellipse cx="150" cy="140" rx="16" ry="26" fill="#c98f5e" transform="rotate(-30 150 140)"/><path d="M158 118L170 80" stroke="#2f7a3f" stroke-width="5" stroke-linecap="round"/><ellipse cx="164" cy="100" rx="9" ry="4" fill="#3f9a52" transform="rotate(-30 164 100)"/><circle cx="172" cy="72" r="14" fill="#d6384f"/><circle cx="172" cy="72" r="8" fill="#b01f3a"/><circle cx="172" cy="72" r="3" fill="#7a1228"/><path d="M30 40c-8-10 6-20 12-8c6-12 20-2 12 8l-12 14z" fill="#ff5c7a" transform="translate(128 -30)"/></svg>');
+var FL=[rose("#7a0f26","#d6384f","#ff8fa3",true),rose("#a8325e","#ee7aa0","#ffd0df",true),rose("#b4573a","#f2a07a","#ffe3cf",false)];
 var CY=[0,1,2,0,1,2,2,0,0,1];
-$("roseimg").src=fsvg("#b0243c",9);$("cimg").src=fsvg("#e8738a",8);
+$("roseimg").src=CART;$("cimg").src=rose("#7a0f26","#d6384f","#ff8fa3",true);
 var g=$("gift"),field=$("field"),fid=0,p2=$("p2"),p3=$("p3"),saved=0;
 function obs(el,t,cb){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();cb()}},{threshold:t});o.observe(el)}
 sb.rpc("get_site",{p_slug:SLUG}).then(function(r){var d=r.data;if(!d){document.body.innerHTML='<p style="padding:40px;font:1.4rem Georgia,serif;text-align:center;color:#800000">This gift link is not valid.</p>';return}
- RAWPH=d.photos||[];PHOTOS=RAWPH.map(pub);MUSIC=d.music||"";RAWLETTER=d.letter||"";if(RAWLETTER)LETTER=RAWLETTER;if(MUSIC)$("bg").src=pub(MUSIC);RAWTITLE=d.title||"";RAWCOVER=d.cover||"";setupMp()});
+ RAWPH=d.photos||[];PHOTOS=RAWPH.map(pub);MUSIC=d.music||"";RAWLETTER=d.letter||"";if(RAWLETTER)LETTER=RAWLETTER;if(MUSIC)$("bg").src=pub(MUSIC);RAWTITLE=d.title||"";RAWCOVER=d.cover||"";RAWCARTOON=d.cartoon||"";if(RAWCARTOON)$("roseimg").src=pub(RAWCARTOON);setupMp()});
 $("gbtn").onclick=function(){if(MUSIC){$("bg").play().catch(function(){});$("mp").classList.add("show")}
  if(g.classList.contains("bloom"))return;g.classList.add("bloom");
  var w=innerWidth,h=innerHeight,m=Math.min(w,h)<640,want=m?200:380,cap=m?260:520,rw=m?2200:2800,sm=m?210:240,sr=m?90:130;
@@ -246,16 +272,16 @@ function setupMp(){if(!MUSIC)return;$("mpt").textContent=RAWTITLE||"Our song";if
  au.addEventListener("timeupdate",function(){if(au.duration)$("mpf").style.width=au.currentTime/au.duration*100+"%"})})();
 (function(){
  if(!EDIT)return;
- var ep=$("ep"),eb=$("edbtn"),code="",ph=[],music="",title="",cover="";eb.hidden=false;
+ var ep=$("ep"),eb=$("edbtn"),code="",ph=[],music="",title="",cover="",cartoon="";eb.hidden=false;
  function th(){var h=$("eth");h.innerHTML="";ph.forEach(function(p,i){var d=document.createElement("div"),im=document.createElement("img"),b=document.createElement("button");im.src=pub(p);im.alt="";b.textContent="×";b.type="button";b.onclick=function(){ph.splice(i,1);th()};d.appendChild(im);d.appendChild(b);h.appendChild(d)});
   $("emn").textContent=music?"فيه أغنية محفوظة. اختار ملف جديد لو عايز تغيّرها.":"مفيش أغنية لسه."}
- function blob(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){ok(b||f)},"image/jpeg",.82)};im.onerror=function(){ok(f)};im.src=r.result};r.readAsDataURL(f)})}
+ function blob(f,mx,t){mx=mx||1200;t=t||"image/jpeg";return new Promise(function(ok){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){ok(b||f)},t,.82)};im.onerror=function(){ok(f)};im.src=r.result};r.readAsDataURL(f)})}
  function sq(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=500;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,500,500);c.toBlob(function(b){ok(b||f)},"image/jpeg",.85)};im.onerror=function(){ok(f)};im.src=r.result};r.readAsDataURL(f)})}
  async function up(file){var r=await fetch(SB_URL+"/functions/v1/upload-url",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify({slug:SLUG,edit_code:code,filename:(/\.(mpeg|mpg|mpga)$/i.test(file.name||"")?"song.mp3":(file.name||"x.jpg"))})});
   var j=await r.json();if(!r.ok)throw new Error(j.error||"upload");var ft=file.type||"";if(!/^(image|audio)\//.test(ft)){var nm=(file.name||"").toLowerCase();file=new Blob([file],{type:/\.(m4a|mp4|aac)$/.test(nm)?"audio/mp4":"audio/mpeg"})}
   var u=await sb.storage.from("gift-media").uploadToSignedUrl(j.path,j.token,file);if(u.error)throw u.error;return j.path}
  eb.onclick=async function(){
-  if(!code){var c=prompt("اكتب كود التعديل بتاعك");if(!c)return;c=c.trim();var r=await sb.rpc("check_edit",{p_slug:SLUG,p_edit_code:c});if(r.data!==true){alert("الكود غلط");return}code=c;ph=RAWPH.slice();music=MUSIC;title=RAWTITLE;cover=RAWCOVER}
+  if(!code){var c=prompt("اكتب كود التعديل بتاعك");if(!c)return;c=c.trim();var r=await sb.rpc("check_edit",{p_slug:SLUG,p_edit_code:c});if(r.data!==true){alert("الكود غلط");return}code=c;ph=RAWPH.slice();music=MUSIC;title=RAWTITLE;cover=RAWCOVER;cartoon=RAWCARTOON}
   $("ept").value=title;$("epc").value="";$("epc").placeholder="سيبه فاضي لو مش هتغيّره";$("epl").value=RAWLETTER;$("emsg").textContent="";th();ep.hidden=false};
  $("epx2").onclick=function(){ep.hidden=true};
  $("eps").onclick=async function(){var b=$("eps"),m=$("emsg"),pc=$("epc").value.trim();
@@ -263,8 +289,8 @@ function setupMp(){if(!MUSIC)return;$("mpt").textContent=RAWTITLE||"Our song";if
   b.disabled=true;
   try{var fs=$("epf").files,i;for(i=0;i<fs.length;i++){m.textContent="رفع صورة "+(i+1)+" من "+fs.length+"...";ph.push(await up(await blob(fs[i])))}
    var mf=$("epm").files[0];if(mf){if(mf.size>8e6){m.textContent="الأغنية كبيرة (أكتر من 8MB). اختار ملف أصغر.";b.disabled=false;return}m.textContent="رفع الأغنية...";music=await up(mf)}
-   var cf=$("epi").files[0];if(cf){m.textContent="رفع صورة القرص...";cover=await up(await sq(cf))}title=$("ept").value.trim();m.textContent="جاري الحفظ...";
-   var r=await sb.rpc("save_site",{p_slug:SLUG,p_edit_code:code,p_letter:$("epl").value.trim(),p_lock:pc,p_photos:ph,p_music:music,p_title:title,p_cover:cover});
+   var cf=$("epi").files[0];if(cf){m.textContent="رفع صورة القرص...";cover=await up(await sq(cf))}var kf=$("epk").files[0];if($("epkr").checked)cartoon="";else if(kf){m.textContent="رفع صورة الكرتون...";var kb=await blob(kf,600,"image/png");cartoon=await up(new File([kb],"cartoon.png",{type:"image/png"}))}title=$("ept").value.trim();m.textContent="جاري الحفظ...";
+   var r=await sb.rpc("save_site",{p_slug:SLUG,p_edit_code:code,p_letter:$("epl").value.trim(),p_lock:pc,p_photos:ph,p_music:music,p_title:title,p_cover:cover,p_cartoon:cartoon});
    if(r.error||r.data!==true)throw new Error(r.error?r.error.message:"الكود غلط");
    m.textContent="تم الحفظ! جاري التحديث...";setTimeout(function(){location.href=location.pathname+"?s="+SLUG},800)
   }catch(e){m.textContent="حصل خطأ: "+(e.message||e);b.disabled=false}}
