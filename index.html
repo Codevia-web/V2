@@ -104,7 +104,7 @@ img{-webkit-user-drag:none;user-select:none}button{font-family:inherit}
 .ft p{font:500 clamp(1.5rem,3.5vw,2.2rem) Caveat,cursive;color:#6b1f3a;margin:.6rem 0 0;opacity:0;transform:translateY(24px);transition:all 1.4s}
 .ft .in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.bf,.gb,.lb,.wr,.wi img{animation-duration:.001ms!important}}
-.edbtn{position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;z-index:900;padding:8px 14px;border-radius:999px;border:1px solid #2a5a3a40;background:#ffffffd9;color:#2a5a3a;font:600 .95rem Georgia,serif;cursor:pointer}
+.edbtn{opacity:.8;position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;z-index:900;padding:8px 14px;border-radius:999px;border:1px solid #2a5a3a40;background:#ffffffd9;color:#2a5a3a;font:600 .95rem Georgia,serif;cursor:pointer}
 .ep{position:fixed;inset:0;z-index:950;background:#2a0f1c99;display:flex;align-items:center;justify-content:center;padding:16px}.ep[hidden],.edbtn[hidden]{display:none}
 .epb{background:#fffaf3;color:#3a1a1a;border-radius:16px;padding:20px;width:min(480px,100%);max-height:90vh;overflow:auto;font:1rem Georgia,serif}
 .epb h3{margin:0 0 12px;color:#800000}.epb label{display:block;margin:12px 0 4px;font-weight:600}.epb input,.epb textarea{display:block;width:100%;margin-top:6px;padding:8px;border:1px solid #c9b79c;border-radius:8px;font:inherit;background:#fff}
@@ -155,7 +155,7 @@ img{-webkit-user-drag:none;user-select:none}button{font-family:inherit}
 (function(){"use strict";
 // ===== Edit these =====
 var SB_URL="https://yrwmutsqragrziefbgqo.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlyd211dHNxcmFncnppZWZiZ3FvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTQ4OTAsImV4cCI6MjExMzAzMDg5MH0.b9qWyzZbHuaD9gdRm9CxiMb9xByQrxQx_FrHCstb_NQ",LOADING_MS=3000;
-var Q=new URLSearchParams(location.search),SLUG=(Q.get("s")||"").toLowerCase(),EDIT=Q.has("edit");
+var Q=new URLSearchParams(location.search),SLUG=(Q.get("s")||"").toLowerCase(),EDIT=true;
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var PHOTOS=[],RAWPH=[],MUSIC="",RAWLETTER="",LETTER="Your letter will appear here. Tap Edit to write it.";
 function pub(p){return SB_URL+"/storage/v1/object/public/gift-media/"+p}
